@@ -9,13 +9,13 @@ import {
 import 'dotenv/config';
 
 import ping from './commands/ping.js';
+import config from './commands/config.js';
 import ticket from './commands/ticket.js';
 import {
     createTicket,
     closeTicket,
     claimTicket
 } from './systems/tickets.js';
-import { ticketCategories } from './config/ticketCategories.js';
 
 // 1. Criar conexão com o Discord
 const client = new Client({
@@ -28,6 +28,7 @@ client.commands = new Collection();
 // 3. Registrar comandos
 client.commands.set(ping.data.name, ping);
 client.commands.set(ticket.data.name, ticket);
+client.commands.set(config.data.name, config);
 
 // 4. Evento de conexão
 client.once(Events.ClientReady, (bot) => {
